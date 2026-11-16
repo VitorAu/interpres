@@ -2,6 +2,7 @@
 
 #include "ErrorHandler.hpp"
 #include "TokenType.hpp"
+#include <iostream>
 #include <string>
 
 Scanner::Scanner(std::string source) : m_source(source)
@@ -140,8 +141,8 @@ void Scanner::ScanToken()
       case '/':
       if(this->Match('/')) while(this->Peek() != '\n' && !this->IsAtEnd()) this->Advance();
       else if(this->Match('*')) {
-        while(this->Peek() != '*' && PeekNext() != '/' && !this->IsAtEnd()) {
-          if(this->Peek() == '\n') this->m_line++;   
+        while(!(this->Peek() == '*' && PeekNext() == '/') && !this->IsAtEnd()) {
+          if(this->Peek() == '\n') this->m_line++;
           this->Advance();
         }
         if(!this->IsAtEnd()) 
@@ -150,6 +151,7 @@ void Scanner::ScanToken()
           this->Advance();
         }
       }
+
       else AddToken(TokenType::SLASH);
       break;
 
