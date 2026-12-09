@@ -1,6 +1,6 @@
-#include "Token.hpp"
+#include "token.hpp"
 
-#include "TokenType.hpp"
+#include "token_type.hpp"
 #include <string>
 
 Token::Token(TokenType tokenType, std::string lexeme, Object literal, int line)
@@ -53,6 +53,6 @@ const Object Token::GetLiteral() const
 
 const int Token::GetLine() const
 {
-  int aux = this->m_line;
-  return aux;
+    int aux = this->m_line;
+    return aux;
 }

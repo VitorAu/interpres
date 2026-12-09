@@ -1,7 +1,7 @@
-#include "Parser.hpp"
+#include "parser.hpp"
 
-#include "ErrorHandler.hpp"
-#include "TokenType.hpp"
+#include "error_handler.hpp"
+#include "token_type.hpp"
 #include <memory>
 
 Parser::Parser(std::vector<Token> tokens) : m_tokens(tokens)

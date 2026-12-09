@@ -1,5 +1,6 @@
-#include "AstPrinter.hpp"
-#include "Expr.hpp"
+#include "ast_printer.hpp"
+
+#include "expr.hpp"
 
 AstPrinter::AstPrinter() = default;
 AstPrinter::~AstPrinter() = default;

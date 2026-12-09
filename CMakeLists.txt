@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 4.3.0)
+cmake_minimum_required(VERSION 3.31.6)
 project(interpres VERSION 0.0.1 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 23)
@@ -9,13 +9,14 @@ add_executable(interpres main.cpp)
 
 target_sources(interpres 
   PRIVATE
-  src/Interpres.cpp
-  src/ErrorHandler.cpp
-  src/Token.cpp
-  src/Scanner.cpp
-  src/Expr.cpp
-  src/AstPrinter.cpp
-  src/Parser.cpp
+  src/interpres.cpp
+  src/error_handler.cpp
+  src/token.cpp
+  src/scanner.cpp
+  src/expr.cpp
+  src/ast_printer.cpp
+  src/parser.cpp
+  src/interpreter.cpp
 )
 target_include_directories(interpres
   PRIVATE

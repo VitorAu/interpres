@@ -1,7 +1,7 @@
 #ifndef EXPR_HPP
 #define EXPR_HPP
 
-#include "Token.hpp"
+#include "token.hpp"
 #include <memory>
 
 class Binary;
@@ -9,7 +9,8 @@ class Grouping;
 class Literal;
 class Unary;
 
-template <typename T> class ExprVisitor
+template <typename T>
+class ExprVisitor
 {
   public:
     virtual ~ExprVisitor() = default;

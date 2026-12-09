@@ -1,7 +1,7 @@
 #ifndef AST_PRINTER_HPP
 #define AST_PRINTER_HPP
 
-#include "Expr.hpp"
+#include "expr.hpp"
 #include <string>
 
 class AstPrinter : public ExprVisitor<Object>

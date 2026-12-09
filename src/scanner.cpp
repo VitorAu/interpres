@@ -1,8 +1,7 @@
-#include "Scanner.hpp"
+#include "scanner.hpp"
 
-#include "ErrorHandler.hpp"
-#include "TokenType.hpp"
-#include <iostream>
+#include "error_handler.hpp"
+#include "token_type.hpp"
 #include <string>
 
 Scanner::Scanner(std::string source) : m_source(source)
@@ -63,7 +62,7 @@ char Scanner::PeekNext()
 
 void Scanner::String()
 {
-    while (this->Peek() != '"' && this->IsAtEnd())
+    while (this->Peek() != '"' && !this->IsAtEnd())
     {
         if (this->Peek() == '\n') this->m_line++;
         this->Advance();
@@ -76,7 +75,7 @@ void Scanner::String()
     }
 
     this->Advance();
-    std::string aux = this->m_source.substr(this->m_start + 1, this->m_current - this->m_current - 2);
+    std::string aux = this->m_source.substr(this->m_start + 1, this->m_current - this->m_start - 2);
     this->AddToken(TokenType::STRING, aux);
 }
 

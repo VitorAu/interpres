@@ -1,9 +1,9 @@
 #ifndef PARSER_HPP
 #define PARSER_HPP
 
-#include "Expr.hpp"
-#include "Token.hpp"
-#include "TokenType.hpp"
+#include "expr.hpp"
+#include "token.hpp"
+#include "token_type.hpp"
 #include <cassert>
 #include <memory>
 #include <stdexcept>

@@ -1,7 +1,7 @@
 #ifndef TOKEN_HPP
 #define TOKEN_HPP
 
-#include "TokenType.hpp"
+#include "token_type.hpp"
 #include <cstddef>
 #include <string>
 #include <variant>

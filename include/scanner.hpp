@@ -1,8 +1,8 @@
 #ifndef SCANNER_HPP
 #define SCANNER_HPP
 
-#include "Token.hpp"
-#include "TokenType.hpp"
+#include "token.hpp"
+#include "token_type.hpp"
 #include <map>
 #include <vector>
 

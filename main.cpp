@@ -1,4 +1,4 @@
-#include "Interpres.hpp"
+#include "interpres.hpp"
 #include <cstdlib>
 #include <iostream>
 
