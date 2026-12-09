@@ -4,6 +4,7 @@
 #include "token_type.hpp"
 #include <cstddef>
 #include <iostream>
+#include <string>
 #include <variant>
 
 Interpreter::Interpreter() = default;
@@ -130,6 +131,14 @@ Object Interpreter::VisitBinaryExpr(const Binary &expr)
       if(std::holds_alternative<std::string>(left) && std::holds_alternative<std::string>(right)) 
       {
         return std::get<std::string>(left) + std::get<std::string>(right);
+      }
+      if(std::holds_alternative<std::string>(left) && std::holds_alternative<long double>(right)) 
+      {
+        return std::get<std::string>(left) + std::to_string(std::get<long double>(right));
+      }
+      if(std::holds_alternative<long double>(left) && std::holds_alternative<std::string>(right)) 
+      {
+        return std::to_string(std::get<long double>(left)) + std::get<std::string>(right);
       }
       throw RuntimeError(expr.m_op, "Operands must be two numbers, or two strings.");
       case TokenType::SLASH: 
